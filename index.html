@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoosier Home Team Inc | Veteran-Owned General Contractor | Kokomo, Indiana</title>
+  <meta name="description" content="Hoosier Home Team Inc — veteran-owned general contractor in Kokomo, Indiana. Residential remodels, commercial construction, and government contracts. Licensed, insured, and built on military integrity since 2011." />
+  <meta name="keywords" content="general contractor Kokomo Indiana, veteran owned contractor, government contracts construction, home remodel Indiana, commercial construction Kokomo" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: #F8F6F1;
+      color: #2C2C2C;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ── TOKENS ────────────────────────────────────────── */
+    :root {
+      --navy:    #0A1628;
+      --steel:   #1B3A5C;
+      --gold:    #C9A84C;
+      --gold-lt: #DFC06A;
+      --cream:   #F8F6F1;
+      --concrete:#E8E2D4;
+      --ink:     #2C2C2C;
+      --muted:   #6B6354;
+      --r:       4px;
+    }
+
+    /* ── LAYOUT ────────────────────────────────────────── */
+    .wrap { width: min(1180px, 92vw); margin: 0 auto; }
+
+    /* ── TYPE UTILITIES ────────────────────────────────── */
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .display {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── BUTTONS ───────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.8rem;
+      border-radius: var(--r);
+      border: none;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s, color 0.18s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.2); }
+
+    .btn-gold  { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover { background: var(--gold-lt); }
+
+    .btn-outline { background: transparent; color: var(--cream); border: 2px solid rgba(201,168,76,0.6); }
+    .btn-outline:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+    .btn-navy  { background: var(--navy); color: var(--cream); }
+    .btn-navy:hover { background: var(--steel); }
+
+    /* ── NAV ───────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      transition: background 0.3s, box-shadow 0.3s;
+      padding: 0;
+    }
+    #nav.scrolled {
+      background: rgba(10,22,40,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 30px rgba(0,0,0,0.3);
+    }
+    #nav:not(.scrolled) {
+      background: linear-gradient(180deg, rgba(10,22,40,0.85) 0%, transparent 100%);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 0;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-mark {
+      width: 44px; height: 44px;
+      background: var(--gold);
+      border-radius: var(--r);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-mark svg { width: 26px; height: 26px; }
+
+    .logo-text-wrap { display: flex; flex-direction: column; line-height: 1.15; }
+
+    .logo-name {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+    }
+
+    .logo-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(248,246,241,0.75);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+
+    .nav-phone {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.88rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ── MOBILE MENU ──────────────────────────────────── */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--navy);
+      z-index: 199;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    #mobile-menu.open { display: flex; }
+
+    #mobile-menu a {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--cream);
+      text-transform: uppercase;
+      transition: color 0.15s;
+    }
+    #mobile-menu a:hover { color: var(--gold); }
+
+    .menu-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: none; border: none;
+      color: var(--cream);
+    }
+    .menu-close svg { width: 30px; height: 30px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* ── HERO ──────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Blueprint grid signature element */
+    .blueprint-grid {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .blueprint-grid svg {
+      width: 100%;
+      height: 100%;
+      opacity: 0.065;
+    }
+
+    .hero-photo {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 52%;
+      object-fit: cover;
+      object-position: center 30%;
+      opacity: 0.28;
+      mix-blend-mode: luminosity;
+    }
+
+    .hero-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg,
+        rgba(10,22,40,1) 40%,
+        rgba(10,22,40,0.7) 65%,
+        rgba(10,22,40,0.1) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 10rem 0 6rem;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 2px;
+      padding: 0.4rem 0.9rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-badge svg {
+      width: 14px; height: 14px;
+      fill: var(--gold);
+    }
+
+    .hero-badge span {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: 1.0;
+      color: var(--cream);
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .accent { color: var(--gold); }
+
+    .hero-sub {
+      font-family: 'Source Serif 4', serif;
+      font-size: 1.15rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(248,246,241,0.72);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .hero-trust {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(201,168,76,0.2);
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .trust-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .trust-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(248,246,241,0.45);
+    }
+
+    /* ── SERVICES ─────────────────────────────────────── */
+    #services {
+      padding: 8rem 0;
+      background: var(--cream);
+    }
+
+    .section-head {
+      margin-bottom: 4rem;
+    }
+
+    .section-head h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 0.5rem;
+      line-height: 1.1;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.8;
+      max-width: 540px;
+      margin-top: 0.8rem;
+    }
+
+    .services-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    /* Featured card takes full left column */
+    .svc-card {
+      background: #fff;
+      border: 1px solid rgba(10,22,40,0.08);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+    }
+    .svc-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(10,22,40,0.1);
+      border-color: var(--gold);
+    }
+
+    .svc-card-featured {
+      display: flex;
+      flex-direction: column;
+      grid-row: span 2;
+    }
+
+    .svc-card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      filter: saturate(0.7);
+      transition: filter 0.3s;
+    }
+    .svc-card:hover .svc-card-img { filter: saturate(1); }
+
+    .svc-card-body {
+      padding: 2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .svc-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.8rem;
+    }
+
+    .svc-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.02em;
+    }
+
+    .svc-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.75;
+      font-weight: 300;
+      flex: 1;
+    }
+
+    .svc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1.2rem;
+    }
+
+    .svc-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      padding: 0.3rem 0.6rem;
+      background: var(--concrete);
+      color: var(--muted);
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    .svc-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .svc-small {
+      display: flex;
+      gap: 1.3rem;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid rgba(10,22,40,0.08);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .svc-small:hover {
+      border-color: var(--gold);
+      transform: translateX(4px);
+      box-shadow: 0 8px 30px rgba(10,22,40,0.08);
+    }
+
+    .svc-icon {
+      width: 46px; height: 46px;
+      background: var(--navy);
+      border-radius: var(--r);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .svc-icon svg {
+      width: 22px; height: 22px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .svc-small-body h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+    .svc-small-body p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* ── VETERAN SECTION ──────────────────────────────── */
+    #veteran {
+      padding: 8rem 0;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #veteran::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    #veteran::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(27,58,92,0.5) 0%, transparent 65%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .vet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .vet-left { position: relative; }
+
+    .vet-img-wrap {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .vet-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.5) contrast(1.1);
+    }
+
+    .vet-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(10,22,40,0.85) 100%);
+    }
+
+    .vet-ribbon {
+      position: absolute;
+      bottom: 2rem; left: 2rem;
+      right: 2rem;
+    }
+
+    .vet-ribbon-inner {
+      background: var(--gold);
+      padding: 1rem 1.3rem;
+      border-radius: var(--r);
+    }
+
+    .vet-ribbon-inner p {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .vet-ribbon-inner span {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      color: rgba(10,22,40,0.65);
+      letter-spacing: 0.1em;
+    }
+
+    .vet-corner {
+      position: absolute;
+      top: -1rem; left: -1rem;
+      width: 80px; height: 80px;
+      border-top: 3px solid var(--gold);
+      border-left: 3px solid var(--gold);
+      border-radius: 2px 0 0 0;
+    }
+
+    .vet-right { position: relative; z-index: 1; }
+
+    .vet-right .eyebrow { display: block; margin-bottom: 0.7rem; }
+
+    .vet-right h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .vet-right p {
+      color: rgba(248,246,241,0.68);
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .vet-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .pillar {
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--r);
+      padding: 1.1rem 1.2rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .pillar:hover {
+      border-color: rgba(201,168,76,0.6);
+      background: rgba(201,168,76,0.05);
+    }
+
+    .pillar-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .pillar-head svg {
+      width: 16px; height: 16px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .pillar-head span {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+    }
+
+    .pillar p {
+      font-size: 0.8rem;
+      color: rgba(248,246,241,0.5);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ── GOVERNMENT CONTRACTS ─────────────────────────── */
+    #government {
+      padding: 8rem 0;
+      background: var(--concrete);
+    }
+
+    .gov-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .gov-left h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+      margin: 0.5rem 0 1.2rem;
+    }
+
+    .gov-left p {
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .codes-block {
+      background: var(--navy);
+      border-radius: 8px;
+      padding: 1.8rem;
+      margin-top: 2rem;
+    }
+
+    .codes-block h4 {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .code-row {
+      margin-bottom: 1.2rem;
+    }
+
+    .code-row:last-child { margin-bottom: 0; }
+
+    .code-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: rgba(248,246,241,0.4);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .code-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .code-chip {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.3rem 0.6rem;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 2px;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .gov-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .gov-feature {
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid rgba(10,22,40,0.07);
+      padding: 1.6rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .gov-feature:hover {
+      border-color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .gov-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(10,22,40,0.08);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 50px;
+      text-align: center;
+    }
+
+    .gov-feature h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    .gov-feature p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* ── WHY US ───────────────────────────────────────── */
+    #why {
+      padding: 8rem 0;
+      background: var(--cream);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .why-card {
+      padding: 2.2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(10,22,40,0.08);
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .why-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(10,22,40,0.08);
+    }
+
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy), var(--gold));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .why-card:hover::before { opacity: 1; }
+
+    .why-card-icon {
+      width: 50px; height: 50px;
+      background: linear-gradient(135deg, var(--navy), var(--steel));
+      border-radius: var(--r);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.3rem;
+    }
+    .why-card-icon svg {
+      width: 24px; height: 24px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .why-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.03em;
+    }
+
+    .why-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    /* ── PROCESS ──────────────────────────────────────── */
+    #process {
+      padding: 8rem 0;
+      background: var(--navy);
+    }
+
+    #process .section-head h2,
+    #process .section-head .eyebrow { color: var(--cream); }
+    #process .section-head p { color: rgba(248,246,241,0.55); }
+
+    .process-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 4rem;
+      position: relative;
+    }
+
+    .process-track::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(12.5% + 14px);
+      right: calc(12.5% + 14px);
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold) 0%, rgba(201,168,76,0.3) 100%);
+    }
+
+    .process-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .step-dot {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--steel);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .process-step:hover .step-dot {
+      background: var(--gold);
+      transform: scale(1.1);
+    }
+    .process-step:hover .step-dot svg { stroke: var(--navy); }
+
+    .step-dot svg {
+      width: 22px; height: 22px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2;
+      transition: stroke 0.2s;
+    }
+
+    .process-step h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    .process-step p {
+      font-size: 0.82rem;
+      color: rgba(248,246,241,0.5);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* ── TESTIMONIALS ─────────────────────────────────── */
+    #testimonials {
+      padding: 8rem 0;
+      background: var(--concrete);
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .testi-card {
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid rgba(10,22,40,0.07);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .testi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(10,22,40,0.08);
+    }
+
+    .quote-mark {
+      font-family: 'Oswald', sans-serif;
+      font-size: 4rem;
+      line-height: 0.6;
+      color: var(--gold);
+      opacity: 0.4;
+    }
+
+    .testi-card blockquote {
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: var(--muted);
+      font-style: italic;
+      font-weight: 300;
+      flex: 1;
+    }
+
+    .testi-stars {
+      display: flex;
+      gap: 3px;
+    }
+    .testi-stars svg {
+      width: 14px; height: 14px;
+      fill: var(--gold);
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(10,22,40,0.06);
+    }
+
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--steel));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .testi-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+
+    .testi-type {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    /* ── CTA STRIP ────────────────────────────────────── */
+    #cta-strip {
+      background: var(--gold);
+      padding: 1.5rem 0;
+    }
+
+    .strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .strip-text {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .strip-text svg {
+      width: 22px; height: 22px;
+      stroke: var(--navy);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .strip-text span {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── CONTACT ──────────────────────────────────────── */
+    #contact {
+      padding: 8rem 0;
+      background: var(--navy);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-left .eyebrow { display: block; margin-bottom: 0.6rem; }
+
+    .contact-left h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-left p {
+      color: rgba(248,246,241,0.6);
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+
+    .contact-item-icon {
+      width: 38px; height: 38px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: var(--r);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-item-icon svg {
+      width: 17px; height: 17px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .contact-item-body strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.15rem;
+      letter-spacing: 0.04em;
+    }
+
+    .contact-item-body span {
+      font-size: 0.88rem;
+      color: rgba(248,246,241,0.55);
+      font-weight: 300;
+    }
+
+    .contact-item-body a {
+      font-size: 0.88rem;
+      color: var(--gold);
+      font-weight: 300;
+      transition: color 0.15s;
+    }
+    .contact-item-body a:hover { color: var(--gold-lt); }
+
+    /* Form */
+    .contact-form {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 12px;
+      padding: 2.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .form-group:last-of-type { margin-bottom: 0; }
+
+    .form-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(248,246,241,0.5);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: rgba(10,22,40,0.5);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--r);
+      color: var(--cream);
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(248,246,241,0.25); }
+
+    .form-select option { background: var(--navy); }
+
+    .form-textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      margin-top: 1.4rem;
+      width: 100%;
+      padding: 1rem;
+      font-size: 0.95rem;
+    }
+
+    #form-success {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(46,107,48,0.25);
+      border: 1px solid rgba(46,107,48,0.4);
+      border-radius: var(--r);
+      color: var(--cream);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer {
+      background: #060F1A;
+      padding: 4rem 0 2rem;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.87rem;
+      color: rgba(248,246,241,0.4);
+      line-height: 1.75;
+      margin-top: 1rem;
+      max-width: 260px;
+      font-weight: 300;
+    }
+
+    .footer-col h5 {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .footer-col ul li a {
+      font-size: 0.87rem;
+      color: rgba(248,246,241,0.45);
+      font-weight: 300;
+      transition: color 0.15s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-contact-li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.87rem;
+      color: rgba(248,246,241,0.45);
+      font-weight: 300;
+    }
+
+    .footer-contact-li svg {
+      width: 14px; height: 14px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer-contact-li a {
+      color: rgba(248,246,241,0.45);
+      transition: color 0.15s;
+    }
+    .footer-contact-li a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(248,246,241,0.06);
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-bottom span {
+      font-size: 0.78rem;
+      color: rgba(248,246,241,0.25);
+      font-weight: 300;
+    }
+
+    .footer-badges {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .f-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      padding: 0.25rem 0.55rem;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 2px;
+      color: var(--gold);
+    }
+
+    /* ── SCROLL ANIMATIONS ────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .nav-right .btn { display: none; }
+      .hamburger { display: flex; }
+      .services-layout { grid-template-columns: 1fr; }
+      .svc-card-featured { grid-row: auto; }
+      .vet-grid, .gov-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .process-track { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .process-track::before { display: none; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 640px) {
+      .why-grid, .testi-grid, .process-track { grid-template-columns: 1fr; }
+      .vet-pillars { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-trust { gap: 1.5rem; }
+      .footer-top { grid-template-columns: 1fr; }
+      .nav-phone { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────── -->
+<nav id="nav">
+  <div class="wrap nav-bar">
+    <a href="#" class="nav-logo">
+      <div class="logo-mark">
+        <!-- Hard hat / house hybrid mark -->
+        <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 20h20M5 20v-6.5a8 8 0 0116 0V20" stroke="#0A1628" stroke-width="2" stroke-linecap="round"/>
+          <path d="M10 20v-5h6v5" stroke="#0A1628" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13 7V4M9.5 8.2L7.5 6.2M16.5 8.2l2-2" stroke="#0A1628" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="logo-text-wrap">
+        <span class="logo-name">Hoosier Home Team</span>
+        <span class="logo-sub">Inc · Kokomo, Indiana · Est. 2011</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#veteran">Our Story</a></li>
+      <li><a href="#government">Gov't Contracts</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="tel:7654611701" class="nav-phone">765-461-1701</a>
+      <a href="#contact" class="btn btn-gold">Free Estimate</a>
+    </div>
+
+    <button class="hamburger" onclick="openMenu()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── MOBILE MENU ────────────────────────────────────── -->
+<div id="mobile-menu">
+  <button class="menu-close" onclick="closeMenu()" aria-label="Close">
+    <svg viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M6 18L18 6"/></svg>
+  </button>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#veteran" onclick="closeMenu()">Our Story</a>
+  <a href="#government" onclick="closeMenu()">Gov't Contracts</a>
+  <a href="#why" onclick="closeMenu()">Why Us</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="tel:7654611701" class="btn btn-gold" style="font-size:1rem;margin-top:1rem;">Call 765-461-1701</a>
+</div>
+
+<!-- ── HERO ──────────────────────────────────────────────── -->
+<section id="hero">
+
+  <!-- Blueprint grid signature element -->
+  <div class="blueprint-grid">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="smallgrid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#C9A84C" stroke-width="0.5"/>
+        </pattern>
+        <pattern id="grid" width="200" height="200" patternUnits="userSpaceOnUse">
+          <rect width="200" height="200" fill="url(#smallgrid)"/>
+          <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+        </pattern>
+      </defs>
+      <rect width="1200" height="800" fill="url(#grid)"/>
+      <!-- Structural lines suggesting blueprint drawings -->
+      <line x1="600" y1="0" x2="600" y2="800" stroke="#C9A84C" stroke-width="2" opacity="0.5"/>
+      <line x1="0" y1="400" x2="1200" y2="400" stroke="#C9A84C" stroke-width="1.5" opacity="0.4"/>
+      <circle cx="600" cy="400" r="150" fill="none" stroke="#C9A84C" stroke-width="1" opacity="0.6"/>
+      <circle cx="600" cy="400" r="300" fill="none" stroke="#C9A84C" stroke-width="0.8" opacity="0.4"/>
+      <!-- House outline sketch -->
+      <path d="M480 340 L600 240 L720 340 L720 480 L480 480 Z" fill="none" stroke="#C9A84C" stroke-width="2" opacity="0.7"/>
+      <path d="M540 480 L540 400 L660 400 L660 480" fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.7"/>
+      <!-- Dimension lines -->
+      <line x1="460" y1="240" x2="460" y2="490" stroke="#C9A84C" stroke-width="0.8"/>
+      <line x1="455" y1="240" x2="465" y2="240" stroke="#C9A84C" stroke-width="0.8"/>
+      <line x1="455" y1="490" x2="465" y2="490" stroke="#C9A84C" stroke-width="0.8"/>
+    </svg>
+  </div>
+
+  <div class="hero-grad"></div>
+
+  <img
+    class="hero-photo"
+    src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=80&auto=format"
+    alt="Construction crew on site"
+    loading="eager"
+    onerror="this.style.display='none'"
+  />
+
+  <div class="wrap">
+    <div class="hero-content">
+
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span>Veteran-Owned · Kokomo, Indiana · Est. 2011</span>
+      </div>
+
+      <h1>
+        Built on<br/>
+        <span class="accent">Military</span><br/>
+        Precision.
+      </h1>
+
+      <p class="hero-sub">
+        Hoosier Home Team Inc is an Indiana-based general contractor delivering residential remodels, commercial construction, and government-contract work — all backed by 13+ years of discipline, integrity, and craftsmanship.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-gold">Get a Free Estimate</a>
+        <a href="#government" class="btn btn-outline">Government Contractors</a>
+      </div>
+
+      <div class="hero-trust">
+        <div class="trust-item">
+          <span class="trust-num">13+</span>
+          <span class="trust-label">Years Operating</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-num">50+</span>
+          <span class="trust-label">Remodels Completed</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-num">100%</span>
+          <span class="trust-label">Veteran Owned</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-num">SAM</span>
+          <span class="trust-label">Gov't Registered</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ───────────────────────────────────────────── -->
+<section id="services">
+  <div class="wrap">
+
+    <div class="section-head reveal">
+      <span class="eyebrow">What We Build</span>
+      <h2>Full-Service General Contracting</h2>
+      <p>From complete home remodels to commercial builds and federally contracted construction — we handle the full scope of your project with military-grade organization.</p>
+    </div>
+
+    <div class="services-layout">
+
+      <!-- Featured service -->
+      <div class="svc-card svc-card-featured reveal">
+        <img
+          class="svc-card-img"
+          src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&q=80&auto=format"
+          alt="Residential remodel in progress"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        />
+        <div class="svc-card-body">
+          <div class="svc-num">// 01</div>
+          <h3>Residential Remodels</h3>
+          <p>Our flagship service. Whether it's a kitchen gut-and-rebuild, a full addition, or whole-home renovation, we bring disciplined project management and skilled tradespeople to every residential job in Indiana. We've completed 40-50+ remodels and counting.</p>
+          <div class="svc-tags">
+            <span class="svc-tag">Kitchens</span>
+            <span class="svc-tag">Bathrooms</span>
+            <span class="svc-tag">Additions</span>
+            <span class="svc-tag">Whole-Home</span>
+            <span class="svc-tag">Basements</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column small services -->
+      <div class="svc-right reveal">
+
+        <div class="svc-small">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+          </div>
+          <div class="svc-small-body">
+            <h4>Commercial Construction</h4>
+            <p>Ground-up builds and tenant improvements for businesses across Indiana. We meet commercial deadlines, budgets, and code requirements without cutting corners.</p>
+          </div>
+        </div>
+
+        <div class="svc-small">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+          </div>
+          <div class="svc-small-body">
+            <h4>Government Contracts</h4>
+            <p>SAM-registered and NAICS-certified for federal and state construction projects. We understand procurement processes, compliance, and prevailing wage requirements.</p>
+          </div>
+        </div>
+
+        <div class="svc-small">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div class="svc-small-body">
+            <h4>Maintenance &amp; Repairs</h4>
+            <p>We handle the calls other contractors don't want — honest, professional maintenance and repair work that keeps your property in top condition year-round.</p>
+          </div>
+        </div>
+
+        <div class="svc-small">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          </div>
+          <div class="svc-small-body">
+            <h4>Property Management Services</h4>
+            <p>NAICS code 5311/5313 qualified. Turnkey construction and facility services for property management companies and real estate portfolios.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VETERAN STORY ──────────────────────────────────────── -->
+<section id="veteran">
+  <div class="wrap">
+    <div class="vet-grid">
+
+      <div class="vet-left reveal">
+        <div class="vet-corner"></div>
+        <div class="vet-img-wrap">
+          <img
+            class="vet-img"
+            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80&auto=format"
+            alt="Veteran contractor at work"
+            loading="lazy"
+            onerror="this.style.background='#1B3A5C'"
+          />
+          <div class="vet-img-overlay"></div>
+          <div class="vet-ribbon">
+            <div class="vet-ribbon-inner">
+              <p>Veteran-Owned Small Business</p>
+              <span>Founded Kokomo, Indiana · 2011</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vet-right reveal">
+        <span class="eyebrow">Our Story</span>
+        <h2>From Military Service<br/>to Master Craftsman</h2>
+        <p>
+          Hoosier Home Team Inc was founded in 2011 by a local Indiana veteran following his service in the United States military. The discipline, precision, and commitment to excellence he developed in uniform became the foundation of every project we take on.
+        </p>
+        <p>
+          Over the past 13+ years, we've completed 40–50 full remodels — transforming houses into homes and commercial spaces into thriving businesses. Beyond those signature projects, we've tackled countless maintenance and repair jobs across Indiana, always with the same commitment to craftsmanship and honest communication.
+        </p>
+        <p>
+          We're not just building structures. We're building trust — one project at a time — in the communities we call home.
+        </p>
+
+        <div class="vet-pillars">
+          <div class="pillar">
+            <div class="pillar-head">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Integrity</span>
+            </div>
+            <p>What we quote is what you pay. No surprise charges.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-head">
+              <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Precision</span>
+            </div>
+            <p>Military-trained attention to detail on every job site.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-head">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span>Reliability</span>
+            </div>
+            <p>We show up on time, every time. No excuses.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-head">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              <span>Community</span>
+            </div>
+            <p>Locally owned. Deeply invested in Indiana's growth.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 2.5rem;">
+          <a href="#contact" class="btn btn-gold">Start Your Project</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── GOVERNMENT CONTRACTS ───────────────────────────────── -->
+<section id="government">
+  <div class="wrap">
+    <div class="gov-grid">
+
+      <div class="gov-left reveal">
+        <span class="eyebrow">Government Contracting</span>
+        <h2>Qualified for Federal &amp; State Work</h2>
+        <p>
+          Hoosier Home Team Inc is fully registered and qualified to pursue government construction contracts at the federal, state, and local level. Our military background means we understand the rigor, documentation, and compliance that government agencies demand.
+        </p>
+        <p>
+          Whether you're a procurement officer looking for a reliable SDVOSB vendor or a property manager needing a SAM-registered contractor, we have the codes, experience, and track record to deliver.
+        </p>
+        <a href="#contact" class="btn btn-navy" style="margin-top:0.5rem;">Inquire About Contract Work</a>
+
+        <div class="codes-block">
+          <h4>// Certification Codes</h4>
+
+          <div class="code-row">
+            <div class="code-label">NAICS Codes</div>
+            <div class="code-chips">
+              <span class="code-chip">2361</span>
+              <span class="code-chip">2362</span>
+              <span class="code-chip">2381</span>
+              <span class="code-chip">2382</span>
+              <span class="code-chip">2383</span>
+              <span class="code-chip">2389</span>
+              <span class="code-chip">5311</span>
+              <span class="code-chip">5313</span>
+              <span class="code-chip">5511</span>
+            </div>
+          </div>
+
+          <div class="code-row">
+            <div class="code-label">UNSPSC Codes</div>
+            <div class="code-chips">
+              <span class="code-chip">22000000</span>
+              <span class="code-chip">30000000</span>
+              <span class="code-chip">72000000</span>
+              <span class="code-chip">80111618</span>
+              <span class="code-chip">81101513</span>
+              <span class="code-chip">82161501</span>
+              <span class="code-chip">90151803</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gov-right reveal">
+        <div class="gov-feature">
+          <div class="gov-num">01</div>
+          <div>
+            <h4>SAM.gov Registered</h4>
+            <p>Active System for Award Management registration — a prerequisite for all federal contracting. We're ready to respond to RFPs and RFQs without delays.</p>
+          </div>
+        </div>
+
+        <div class="gov-feature">
+          <div class="gov-num">02</div>
+          <div>
+            <h4>Service-Disabled Veteran Business</h4>
+            <p>Our veteran-ownership status qualifies us for SDVOSB set-aside contracts, giving agencies an efficient path to fulfilling small business and veteran preferences.</p>
+          </div>
+        </div>
+
+        <div class="gov-feature">
+          <div class="gov-num">03</div>
+          <div>
+            <h4>Prevailing Wage Compliance</h4>
+            <p>We understand Davis-Bacon and Related Acts requirements and operate in full compliance on all public projects, keeping your agency out of risk.</p>
+          </div>
+        </div>
+
+        <div class="gov-feature">
+          <div class="gov-num">04</div>
+          <div>
+            <h4>Full Documentation &amp; Reporting</h4>
+            <p>Military discipline means paper trails. We provide complete documentation, progress reports, and certified payrolls throughout every contract engagement.</p>
+          </div>
+        </div>
+
+        <div class="gov-feature">
+          <div class="gov-num">05</div>
+          <div>
+            <h4>Residential &amp; Commercial Scope</h4>
+            <p>From single-unit housing renovations to multi-building commercial projects — our NAICS codes cover the full breadth of construction work government agencies need.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY US ─────────────────────────────────────────────── -->
+<section id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Hoosier Home Team</span>
+      <h2>The Difference Is<br/>in the Details</h2>
+    </div>
+
+    <div class="why-grid">
+
+      <div class="why-card reveal">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3>Licensed &amp; Fully Insured</h3>
+        <p>Every project is covered by comprehensive general liability and workers' compensation insurance. You're protected, and so are we — from day one through final walkthrough.</p>
+      </div>
+
+      <div class="why-card reveal">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3>Transparent Pricing</h3>
+        <p>Detailed written estimates before work begins. We walk you through every line item so you know exactly where your money goes — and nothing gets added without your approval.</p>
+      </div>
+
+      <div class="why-card reveal">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Local, Knowledgeable Crew</h3>
+        <p>We hire locally. Our crew knows Indiana building codes, climate, and materials — and they show up with pride in their work because this is their community too.</p>
+      </div>
+
+      <div class="why-card reveal">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <h3>On-Time, Every Time</h3>
+        <p>Military schedules don't slip, and neither do ours. We set realistic timelines, communicate proactively about any changes, and push to finish on or ahead of schedule.</p>
+      </div>
+
+      <div class="why-card reveal">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <h3>Clear Communication</h3>
+        <p>No one likes being left wondering about their project. You get a single point of contact, regular updates, and fast responses — not voicemail loops and excuses.</p>
+      </div>
+
+      <div class="why-card reveal">
+        <div class="why-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Veteran Accountability</h3>
+        <p>When you hire Hoosier Home Team, you're hiring someone who signed their name to something bigger than a contract. That sense of duty shows in every nail, joint, and finish.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ─────────────────────────────────────────────── -->
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2>Four Steps to Project Complete</h2>
+      <p>Simple, predictable, no guesswork — from first call to final walkthrough.</p>
+    </div>
+
+    <div class="process-track reveal">
+
+      <div class="process-step">
+        <div class="step-dot">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <h4>Initial Consultation</h4>
+        <p>Call or fill out our form. We talk through your project, timeline, and goals before anything else.</p>
+      </div>
+
+      <div class="process-step">
+        <div class="step-dot">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        </div>
+        <h4>Written Estimate</h4>
+        <p>We scope the work in detail and provide a line-item written estimate. No vague numbers.</p>
+      </div>
+
+      <div class="process-step">
+        <div class="step-dot">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        </div>
+        <h4>Work Begins</h4>
+        <p>Scheduled start date, full crew on site. We keep you updated throughout — no disappearing acts.</p>
+      </div>
+
+      <div class="process-step">
+        <div class="step-dot">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <h4>Final Walkthrough</h4>
+        <p>We walk the finished project with you, address any punch-list items, and collect payment only when you're satisfied.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ────────────────────────────────────────── -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Client Testimonials</span>
+      <h2>What Indiana Homeowners<br/>Are Saying</h2>
+    </div>
+
+    <div class="testi-grid">
+
+      <div class="testi-card reveal">
+        <div class="quote-mark">"</div>
+        <blockquote>Dustin and his crew completely transformed our kitchen and master bath. From the estimate to the final walkthrough, every step was professional. They finished on budget and a day early. Absolutely hiring them again.</blockquote>
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Michelle R.</div>
+            <div class="testi-type">// Residential · Kokomo, IN</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="quote-mark">"</div>
+        <blockquote>As a property manager, I need contractors I can trust to show up and do the work right the first time. Hoosier Home Team has become my go-to for everything from repairs to full unit turnovers. Consistent, reliable, professional.</blockquote>
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="testi-author">
+          <div class="testi-avatar">T</div>
+          <div>
+            <div class="testi-name">Tom H.</div>
+            <div class="testi-type">// Property Manager · Howard County</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="quote-mark">"</div>
+        <blockquote>I wasn't sure about hiring a vet-owned business for our commercial build-out, but Hoosier Home Team exceeded every expectation. The quality of work, the attention to detail, the cleanliness of the site — top tier across the board.</blockquote>
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Sandra L.</div>
+            <div class="testi-type">// Commercial · Indiana Business Owner</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA STRIP ───────────────────────────────────────────── -->
+<div id="cta-strip">
+  <div class="wrap strip-inner">
+    <div class="strip-text">
+      <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      <span>Ready to build? Get a free, no-pressure estimate today.</span>
+    </div>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <a href="tel:7654611701" class="btn btn-navy">Call 765-461-1701</a>
+      <a href="#contact" class="btn btn-navy">Request Estimate Online</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONTACT ─────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+
+      <div class="contact-left reveal">
+        <span class="eyebrow">Get In Touch</span>
+        <h2>Let's Talk About<br/>Your Project</h2>
+        <p>Whether you're planning a remodel, need a contractor for a government bid, or want to discuss an ongoing maintenance contract — we want to hear from you. We respond to every inquiry within one business day.</p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div class="contact-item-body">
+              <strong>Phone</strong>
+              <a href="tel:7654611701">765-461-1701</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-item-body">
+              <strong>Email</strong>
+              <a href="mailto:Dustin@Hoosierhometeaminc.com">Dustin@Hoosierhometeaminc.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-item-body">
+              <strong>Location</strong>
+              <span>Kokomo, Indiana — Serving all of Indiana</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div class="contact-item-body">
+              <strong>Business Hours</strong>
+              <span>Mon–Fri 7:00 AM – 6:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-input" type="text" placeholder="Smith" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input class="form-input" type="tel" placeholder="(765) 000-0000" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="john@email.com" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Project Type</label>
+          <select class="form-select">
+            <option value="">Select project type...</option>
+            <option>Residential Remodel</option>
+            <option>Commercial Construction</option>
+            <option>Government / Federal Contract</option>
+            <option>Property Maintenance</option>
+            <option>Repair / Service Call</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Tell Us About Your Project</label>
+          <textarea class="form-textarea" placeholder="Describe your project, rough timeline, and any specific requirements..."></textarea>
+        </div>
+
+        <button class="btn btn-gold form-submit" onclick="handleSubmit(event)">
+          Send Message &amp; Request Estimate
+        </button>
+
+        <div id="form-success">
+          ✓ Message received! We'll be in touch within one business day.
+        </div>
+
+        <p style="text-align:center;font-size:0.75rem;color:rgba(248,246,241,0.3);margin-top:1rem;font-family:'Space Mono',monospace;letter-spacing:0.05em;">Your information is never shared or sold.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="display:inline-flex;">
+          <div class="logo-mark">
+            <svg viewBox="0 0 26 26" fill="none">
+              <path d="M3 20h20M5 20v-6.5a8 8 0 0116 0V20" stroke="#0A1628" stroke-width="2" stroke-linecap="round"/>
+              <path d="M10 20v-5h6v5" stroke="#0A1628" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 7V4M9.5 8.2L7.5 6.2M16.5 8.2l2-2" stroke="#0A1628" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="logo-text-wrap" style="margin-left:0.8rem;">
+            <span class="logo-name">Hoosier Home Team</span>
+            <span class="logo-sub">Inc · Kokomo, Indiana · Est. 2011</span>
+          </div>
+        </a>
+        <p>Veteran-owned general contractor serving residential, commercial, and government clients across Indiana. Built on discipline, delivered with craftsmanship.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Residential Remodels</a></li>
+          <li><a href="#services">Commercial Construction</a></li>
+          <li><a href="#services">Government Contracts</a></li>
+          <li><a href="#services">Property Maintenance</a></li>
+          <li><a href="#services">Land &amp; Site Work</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#veteran">Our Story</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#government">Gov't Contracting</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li>
+            <div class="footer-contact-li">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              <a href="tel:7654611701">765-461-1701</a>
+            </div>
+          </li>
+          <li>
+            <div class="footer-contact-li">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:Dustin@Hoosierhometeaminc.com" style="word-break:break-all;">Dustin@Hoosierhometeaminc.com</a>
+            </div>
+          </li>
+          <li>
+            <div class="footer-contact-li">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Kokomo, Indiana</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Hoosier Home Team Inc. All rights reserved. Kokomo, Indiana.</span>
+      <div class="footer-badges">
+        <span class="f-badge">Licensed</span>
+        <span class="f-badge">Insured</span>
+        <span class="f-badge">Veteran Owned</span>
+        <span class="f-badge">SAM Registered</span>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ── SCRIPTS ─────────────────────────────────────────────── -->
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function openMenu() {
+    document.getElementById('mobile-menu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    const btn = e.target;
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    setTimeout(() => {
+      document.getElementById('form-success').style.display = 'block';
+      btn.style.display = 'none';
+    }, 800);
+  }
+</script>
+
+</body>
+</html>
